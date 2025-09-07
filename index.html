@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trânsito Edu - Aprenda Brincando</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 75%, #ffc3a0 100%);
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="1.2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Estilos da Tela de Login */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            animation: bounceIn 0.8s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #ecf0f1;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #27ae60);
+        }
+
+        .login-features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+        }
+
+        .feature span:last-child {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .player-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .player-name {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-item span:last-child {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .game-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .mode-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .mode-card:hover::before {
+            left: 100%;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            border-color: #3498db;
+        }
+
+        .mode-card.active {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+        }
+
+        .mode-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .mode-card:hover .mode-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .mode-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .mode-card.active .mode-title {
+            color: white;
+        }
+
+        .mode-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .mode-card.active .mode-description {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .game-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .game-area.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .traffic-sign {
+            width: 180px;
+            height: 180px;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .traffic-sign:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .sign-prohibition { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            border: 8px solid white;
+        }
+
+        .sign-warning { 
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            border: 8px solid white;
+        }
+
+        .sign-obligation { 
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            border: 8px solid white;
+        }
+
+        .sign-indication { 
+            background: linear-gradient(135deg, #27ae60, #229954);
+            border-radius: 15px;
+            border: 8px solid white;
+        }
+
+        .sign-prohibition::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 8px;
+            background: white;
+            transform: rotate(45deg);
+            border-radius: 4px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .option {
+            background: #ecf0f1;
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .option:hover {
+            background: #d5dbdb;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            border-color: #3498db;
+            background: #ebf3fd;
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+            animation: correctAnswer 0.6s ease;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #fadbd8;
+            animation: incorrectAnswer 0.6s ease;
+        }
+
+        @keyframes correctAnswer {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes incorrectAnswer {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .result-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+
+        .scenario-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .scenario-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .road-scene {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 30%, #228B22 30%, #228B22 70%, #696969 70%, #696969 100%);
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .road-element {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .car {
+            width: 60px;
+            height: 30px;
+            background: #e74c3c;
+            border-radius: 5px;
+            bottom: 85px;
+            left: 50px;
+        }
+
+        .traffic-light {
+            width: 20px;
+            height: 60px;
+            background: #2c3e50;
+            right: 100px;
+            bottom: 140px;
+            border-radius: 10px;
+        }
+
+        .light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 4px auto;
+            background: #34495e;
+        }
+
+        .light.red { background: #e74c3c; }
+        .light.yellow { background: #f39c12; }
+        .light.green { background: #27ae60; }
+
+        /* Estilos do Ranking */
+        .ranking-content {
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .ranking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .ranking-header h2 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: #e74c3c;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        .close-btn:hover {
+            background: #c0392b;
+        }
+
+        .ranking-list {
+            margin-bottom: 20px;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .ranking-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .ranking-item.current-player {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            border-left-color: #f39c12;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .ranking-position {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+
+        .ranking-info {
+            flex: 1;
+        }
+
+        .ranking-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .ranking-stats {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .ranking-score {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .ranking-item.current-player .ranking-score {
+            color: #fff;
+        }
+
+        .ranking-footer {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 2px solid #ecf0f1;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .game-modes {
+                grid-template-columns: 1fr;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+
+            .player-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .login-features {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .feature {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .ranking-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .ranking-position {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Login -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>🚗 Trânsito Edu 🚦</h1>
+                    <p>Bem-vindo ao jogo mais divertido para aprender trânsito!</p>
+                </div>
+                <div class="login-form">
+                    <div class="input-group">
+                        <label for="playerName">👤 Qual é o seu nome?</label>
+                        <input type="text" id="playerName" placeholder="Digite seu nome aqui..." maxlength="20">
+                    </div>
+                    <button class="btn btn-login" onclick="startSession()">
+                        🎮 Começar a Jogar!
+                    </button>
+                </div>
+                <div class="login-features">
+                    <div class="feature">
+                        <span class="feature-icon">🏆</span>
+                        <span>Ranking Global</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Estatísticas</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        <span>Desafios</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela Principal -->
+        <div class="main-screen" id="mainScreen" style="display: none;">
+            <div class="header">
+                <h1>🚗 Trânsito Edu 🚦</h1>
+                <div class="player-info">
+                    <span class="player-name" id="displayPlayerName">👤 Jogador</span>
+                    <button class="btn btn-small" onclick="showRanking()">🏆 Ranking</button>
+                    <button class="btn btn-small" onclick="logout()">🚪 Sair</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalScore">0</span>
+                        <span>Pontos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="correctAnswers">0</span>
+                        <span>Acertos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="gamesPlayed">0</span>
+                        <span>Jogos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="playerRank">#-</span>
+                        <span>Posição</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-modes">
+                <div class="mode-card" onclick="startGame('signs')">
+                    <span class="mode-icon">🚸</span>
+                    <div class="mode-title">Placas de Trânsito</div>
+                    <div class="mode-description">Aprenda o significado das principais placas de sinalização brasileiras</div>
+                </div>
+                
+                <div class="mode-card" onclick="startGame('rules')">
+                    <span class="mode-icon">📋</span>
+                    <div class="mode-title">Regras de Trânsito</div>
+                    <div class="mode-description">Teste seus conhecimentos sobre as leis e regulamentações</div>
+                </div>
+                
+                <div class="mode-card" onclick="startGame('situations')">
+                    <span class="mode-icon">🛣️</span>
+                    <div class="mode-title">Situações Práticas</div>
+                    <div class="mode-description">Resolva cenários reais do dia a dia no trânsito</div>
+                </div>
+                
+                <div class="mode-card" onclick="startGame('safety')">
+                    <span class="mode-icon">🛡️</span>
+                    <div class="mode-title">Segurança Viária</div>
+                    <div class="mode-description">Dicas essenciais para um trânsito mais seguro e consciente</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number" id="questionNumber">Questão 1 de 10</div>
+                <div class="question-text" id="questionText"></div>
+                <div id="questionImage"></div>
+                <div id="scenarioContainer"></div>
+            </div>
+            
+            <div class="options" id="optionsContainer"></div>
+            
+            <div class="game-controls">
+                <button class="btn" onclick="previousQuestion()" id="prevBtn" disabled>
+                    ⬅️ Anterior
+                </button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn" disabled>
+                    Próxima ➡️
+                </button>
+                <button class="btn btn-success" onclick="finishGame()" id="finishBtn" style="display: none;">
+                    🏁 Finalizar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <span class="result-icon" id="resultIcon"></span>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-score" id="resultScore"></div>
+            <div id="resultMessage"></div>
+            <button class="btn" onclick="closeResult()" style="margin-top: 20px;">
+                🔄 Jogar Novamente
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Ranking -->
+    <div class="result-modal" id="rankingModal">
+        <div class="result-content ranking-content">
+            <div class="ranking-header">
+                <h2>🏆 Ranking Global</h2>
+                <button class="btn btn-small close-btn" onclick="closeRanking()">✖️</button>
+            </div>
+            <div class="ranking-list" id="rankingList">
+                <div class="loading">Carregando ranking...</div>
+            </div>
+            <div class="ranking-footer">
+                <p>Sua posição atual: <span id="currentPlayerRank">#-</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados do jogo
+        let currentGame = null;
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let gameQuestions = [];
+        let userAnswers = [];
+        let currentPlayer = null;
+        let stats = {
+            totalScore: 0,
+            correctAnswers: 0,
+            gamesPlayed: 0
+        };
+
+        // Sistema de ranking global usando localStorage compartilhado
+        const RANKING_KEY = 'transitoEdu_globalRanking';
+        const PLAYER_KEY = 'transitoEdu_currentPlayer';
+
+        // Base de dados das questões
+        const questionsData = {
+            signs: [
+                {
+                    question: "O que significa esta placa de trânsito?",
+                    image: { type: "sign", class: "sign-prohibition", content: "PARE" },
+                    options: ["Diminua a velocidade", "Pare obrigatoriamente", "Dê preferência", "Proibido estacionar"],
+                    correct: 1,
+                    explanation: "A placa PARE indica parada obrigatória. O condutor deve parar completamente antes de prosseguir."
+                },
+                {
+                    question: "Esta placa triangular amarela indica:",
+                    image: { type: "sign", class: "sign-warning", content: "⚠️" },
+                    options: ["Perigo à frente", "Velocidade máxima", "Proibido passar", "Estacionamento"],
+                    correct: 0,
+                    explanation: "Placas triangulares amarelas são de advertência e alertam sobre perigos ou situações que exigem atenção especial."
+                },
+                {
+                    question: "O que representa uma placa azul circular?",
+                    image: { type: "sign", class: "sign-obligation", content: "→" },
+                    options: ["Proibição", "Advertência", "Regulamentação de obrigação", "Indicação"],
+                    correct: 2,
+                    explanation: "Placas azuis circulares indicam obrigações que devem ser cumpridas pelos condutores."
+                },
+                {
+                    question: "Esta placa vermelha circular significa:",
+                    image: { type: "sign", class: "sign-prohibition", content: "🚗" },
+                    options: ["Permitido estacionar", "Proibido estacionar", "Entrada proibida para veículos", "Ponto de táxi"],
+                    correct: 2,
+                    explanation: "Placas vermelhas circulares indicam proibições. Esta específica proíbe a entrada de veículos."
+                },
+                {
+                    question: "Placas verdes retangulares indicam:",
+                    image: { type: "sign", class: "sign-indication", content: "SP\n100km" },
+                    options: ["Proibições", "Obrigações", "Advertências", "Indicações de localização"],
+                    correct: 3,
+                    explanation: "Placas verdes são de indicação, fornecendo informações sobre direções, distâncias e localizações."
+                },
+                {
+                    question: "Esta placa triangular vermelha significa:",
+                    image: { type: "sign", class: "sign-warning", content: "DÊ A\nPREF." },
+                    options: ["Pare obrigatoriamente", "Dê a preferência", "Proibido ultrapassar", "Velocidade máxima"],
+                    correct: 1,
+                    explanation: "A placa 'Dê a Preferência' indica que você deve ceder passagem aos veículos da via preferencial."
+                },
+                {
+                    question: "O que indica esta placa circular azul?",
+                    image: { type: "sign", class: "sign-obligation", content: "60" },
+                    options: ["Velocidade mínima obrigatória", "Velocidade máxima", "Peso máximo", "Altura máxima"],
+                    correct: 0,
+                    explanation: "Placas azuis circulares com números indicam velocidade mínima obrigatória."
+                }
+            ],
+            rules: [
+                {
+                    question: "Qual é a velocidade máxima permitida em vias urbanas?",
+                    options: ["40 km/h", "50 km/h", "60 km/h", "70 km/h"],
+                    correct: 1,
+                    explanation: "Em vias urbanas, a velocidade máxima é de 50 km/h, salvo sinalização em contrário."
+                },
+                {
+                    question: "É obrigatório o uso do cinto de segurança:",
+                    options: ["Apenas no banco da frente", "Apenas em viagens longas", "Em todos os bancos", "Apenas para crianças"],
+                    correct: 2,
+                    explanation: "O uso do cinto de segurança é obrigatório para todos os ocupantes do veículo."
+                },
+                {
+                    question: "A partir de que idade uma criança pode ir no banco da frente?",
+                    options: ["7 anos", "8 anos", "10 anos", "12 anos"],
+                    correct: 2,
+                    explanation: "Crianças menores de 10 anos devem ser transportadas no banco traseiro."
+                },
+                {
+                    question: "O que é considerado direção defensiva?",
+                    options: ["Dirigir rápido", "Antecipar situações de risco", "Usar buzina constantemente", "Não dar seta"],
+                    correct: 1,
+                    explanation: "Direção defensiva é dirigir de forma a evitar acidentes, antecipando situações de perigo."
+                },
+                {
+                    question: "Qual a distância mínima para ultrapassagem?",
+                    options: ["50 metros", "100 metros", "150 metros", "200 metros"],
+                    correct: 1,
+                    explanation: "Para ultrapassar com segurança, é necessário ter pelo menos 100 metros de visibilidade."
+                }
+            ],
+            situations: [
+                {
+                    question: "Você está se aproximando de um semáforo amarelo. O que deve fazer?",
+                    scenario: {
+                        type: "traffic_light",
+                        state: "yellow"
+                    },
+                    options: ["Acelerar para passar", "Parar se puder fazer com segurança", "Continuar normalmente", "Buzinar"],
+                    correct: 1,
+                    explanation: "No sinal amarelo, você deve parar se conseguir fazer isso com segurança, caso contrário, prossiga com cuidado."
+                },
+                {
+                    question: "Em uma rotatória, quem tem preferência?",
+                    options: ["Quem entra na rotatória", "Quem já está circulando", "O veículo maior", "Não há preferência"],
+                    correct: 1,
+                    explanation: "Quem já está circulando na rotatória tem preferência sobre quem está entrando."
+                },
+                {
+                    question: "Ao estacionar em uma ladeira, como posicionar as rodas?",
+                    options: ["Sempre retas", "Viradas para a guia", "Viradas para a rua", "Depende da inclinação"],
+                    correct: 3,
+                    explanation: "Em ladeira: subida - rodas para a rua; descida - rodas para a guia. Isso evita que o carro role para o trânsito."
+                },
+                {
+                    question: "Qual a atitude correta ao ver uma ambulância com sirene?",
+                    options: ["Continuar normalmente", "Acelerar", "Dar passagem imediatamente", "Parar no meio da via"],
+                    correct: 2,
+                    explanation: "Veículos de emergência têm prioridade. Você deve dar passagem de forma segura e imediata."
+                },
+                {
+                    question: "Em caso de aquaplanagem, o que fazer?",
+                    options: ["Frear bruscamente", "Acelerar", "Manter o volante firme e tirar o pé do acelerador", "Virar o volante"],
+                    correct: 2,
+                    explanation: "Na aquaplanagem, mantenha o volante firme, tire o pé do acelerador e não faça movimentos bruscos."
+                }
+            ],
+            safety: [
+                {
+                    question: "Qual é a principal causa de acidentes no trânsito?",
+                    options: ["Falha mecânica", "Condições climáticas", "Erro humano", "Problemas na via"],
+                    correct: 2,
+                    explanation: "Cerca de 90% dos acidentes são causados por erro humano, como desatenção, imprudência ou imperícia."
+                },
+                {
+                    question: "Ao dirigir com chuva, você deve:",
+                    options: ["Manter a mesma velocidade", "Aumentar a distância do veículo da frente", "Acelerar para chegar logo", "Não usar faróis"],
+                    correct: 1,
+                    explanation: "Com chuva, aumente a distância de segurança, reduza a velocidade e mantenha os faróis acesos."
+                },
+                {
+                    question: "O que é o ponto cego?",
+                    options: ["Área sem iluminação", "Região não coberta pelos espelhos", "Defeito na visão", "Problema no para-brisa"],
+                    correct: 1,
+                    explanation: "Ponto cego é a área ao redor do veículo que não é visível pelos espelhos retrovisores."
+                },
+                {
+                    question: "Qual a importância da revisão periódica do veículo?",
+                    options: ["Apenas estética", "Prevenir falhas mecânicas", "Aumentar o valor", "Não é importante"],
+                    correct: 1,
+                    explanation: "A revisão periódica previne falhas mecânicas que podem causar acidentes e mantém o veículo seguro."
+                },
+                {
+                    question: "Ao transportar crianças, é essencial:",
+                    options: ["Usar dispositivos de retenção adequados", "Deixá-las soltas", "Apenas cinto comum", "Segurá-las no colo"],
+                    correct: 0,
+                    explanation: "Crianças devem usar dispositivos de retenção adequados à idade: bebê conforto, cadeirinha ou assento de elevação."
+                }
+            ]
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            checkExistingPlayer();
+            
+            // Permitir Enter no campo de nome
+            document.getElementById('playerName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startSession();
+                }
+            });
+        });
+
+        function checkExistingPlayer() {
+            const savedPlayer = localStorage.getItem(PLAYER_KEY);
+            if (savedPlayer) {
+                currentPlayer = JSON.parse(savedPlayer);
+                loadPlayerData();
+                showMainScreen();
+            }
+        }
+
+        function startSession() {
+            const nameInput = document.getElementById('playerName');
+            const playerName = nameInput.value.trim();
+            
+            if (!playerName) {
+                nameInput.style.borderColor = '#e74c3c';
+                nameInput.placeholder = 'Por favor, digite seu nome!';
+                return;
+            }
+
+            if (playerName.length < 2) {
+                nameInput.style.borderColor = '#e74c3c';
+                nameInput.value = '';
+                nameInput.placeholder = 'Nome deve ter pelo menos 2 caracteres!';
+                return;
+            }
+
+            // Criar ou carregar jogador
+            currentPlayer = getOrCreatePlayer(playerName);
+            loadPlayerData();
+            showMainScreen();
+        }
+
+        function getOrCreatePlayer(name) {
+            const ranking = getRanking();
+            let player = ranking.find(p => p.name.toLowerCase() === name.toLowerCase());
+            
+            if (!player) {
+                player = {
+                    id: Date.now() + Math.random(),
+                    name: name,
+                    totalScore: 0,
+                    correctAnswers: 0,
+                    gamesPlayed: 0,
+                    lastPlayed: new Date().toISOString(),
+                    achievements: []
+                };
+                ranking.push(player);
+                saveRanking(ranking);
+            } else {
+                player.lastPlayed = new Date().toISOString();
+                saveRanking(ranking);
+            }
+            
+            localStorage.setItem(PLAYER_KEY, JSON.stringify(player));
+            return player;
+        }
+
+        function getRanking() {
+            const ranking = localStorage.getItem(RANKING_KEY);
+            return ranking ? JSON.parse(ranking) : [];
+        }
+
+        function saveRanking(ranking) {
+            // Ordenar por pontuação total
+            ranking.sort((a, b) => b.totalScore - a.totalScore);
+            localStorage.setItem(RANKING_KEY, JSON.stringify(ranking));
+        }
+
+        function loadPlayerData() {
+            stats.totalScore = currentPlayer.totalScore;
+            stats.correctAnswers = currentPlayer.correctAnswers;
+            stats.gamesPlayed = currentPlayer.gamesPlayed;
+            updateStats();
+            updatePlayerRank();
+        }
+
+        function showMainScreen() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'block';
+            document.getElementById('displayPlayerName').textContent = `👤 ${currentPlayer.name}`;
+        }
+
+        function logout() {
+            localStorage.removeItem(PLAYER_KEY);
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('playerName').value = '';
+            document.getElementById('gameArea').classList.remove('active');
+            
+            // Resetar cards
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+
+        function updatePlayerRank() {
+            const ranking = getRanking();
+            const playerIndex = ranking.findIndex(p => p.id === currentPlayer.id);
+            const rank = playerIndex >= 0 ? playerIndex + 1 : '-';
+            document.getElementById('playerRank').textContent = `#${rank}`;
+        }
+
+        function showRanking() {
+            const modal = document.getElementById('rankingModal');
+            const rankingList = document.getElementById('rankingList');
+            
+            modal.classList.add('active');
+            rankingList.innerHTML = '<div class="loading">Carregando ranking...</div>';
+            
+            setTimeout(() => {
+                const ranking = getRanking();
+                displayRanking(ranking);
+            }, 500);
+        }
+
+        function displayRanking(ranking) {
+            const rankingList = document.getElementById('rankingList');
+            const currentPlayerRank = document.getElementById('currentPlayerRank');
+            
+            if (ranking.length === 0) {
+                rankingList.innerHTML = '<div class="loading">Nenhum jogador encontrado</div>';
+                return;
+            }
+
+            let html = '';
+            ranking.slice(0, 10).forEach((player, index) => {
+                const isCurrentPlayer = player.id === currentPlayer.id;
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+                
+                html += `
+                    <div class="ranking-item ${isCurrentPlayer ? 'current-player' : ''}">
+                        <div class="ranking-position">${medal}</div>
+                        <div class="ranking-info">
+                            <div class="ranking-name">${player.name}</div>
+                            <div class="ranking-stats">${player.gamesPlayed} jogos • ${player.correctAnswers} acertos</div>
+                        </div>
+                        <div class="ranking-score">${player.totalScore} pts</div>
+                    </div>
+                `;
+            });
+            
+            rankingList.innerHTML = html;
+            
+            const playerIndex = ranking.findIndex(p => p.id === currentPlayer.id);
+            currentPlayerRank.textContent = playerIndex >= 0 ? `#${playerIndex + 1}` : '#-';
+        }
+
+        function closeRanking() {
+            document.getElementById('rankingModal').classList.remove('active');
+        }
+
+        function updateStats() {
+            document.getElementById('totalScore').textContent = stats.totalScore;
+            document.getElementById('correctAnswers').textContent = stats.correctAnswers;
+            document.getElementById('gamesPlayed').textContent = stats.gamesPlayed;
+        }
+
+        function startGame(gameType) {
+            currentGame = gameType;
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            userAnswers = [];
+            
+            // Resetar cards
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Ativar card selecionado
+            event.target.closest('.mode-card').classList.add('active');
+            
+            // Preparar questões
+            gameQuestions = [...questionsData[gameType]].sort(() => Math.random() - 0.5);
+            
+            // Mostrar área do jogo
+            document.getElementById('gameArea').classList.add('active');
+            
+            // Carregar primeira questão
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = gameQuestions[currentQuestion];
+            
+            // Atualizar progresso
+            const progress = ((currentQuestion + 1) / gameQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Atualizar número da questão
+            document.getElementById('questionNumber').textContent = `Questão ${currentQuestion + 1} de ${gameQuestions.length}`;
+            
+            // Atualizar texto da questão
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Limpar imagem anterior
+            document.getElementById('questionImage').innerHTML = '';
+            document.getElementById('scenarioContainer').innerHTML = '';
+            
+            // Adicionar imagem se existir
+            if (question.image) {
+                const imageDiv = document.createElement('div');
+                imageDiv.className = `traffic-sign ${question.image.class}`;
+                imageDiv.textContent = question.image.content;
+                document.getElementById('questionImage').appendChild(imageDiv);
+            }
+            
+            // Adicionar cenário se existir
+            if (question.scenario) {
+                createScenario(question.scenario);
+            }
+            
+            // Carregar opções
+            loadOptions(question.options);
+            
+            // Resetar botões
+            updateButtons();
+        }
+
+        function createScenario(scenario) {
+            const container = document.getElementById('scenarioContainer');
+            const scenarioDiv = document.createElement('div');
+            scenarioDiv.className = 'scenario-container';
+            
+            if (scenario.type === 'traffic_light') {
+                scenarioDiv.innerHTML = `
+                    <div class="scenario-title">Situação: Aproximando-se do semáforo</div>
+                    <div class="road-scene">
+                        <div class="road-element car"></div>
+                        <div class="road-element traffic-light">
+                            <div class="light ${scenario.state === 'red' ? 'red' : ''}"></div>
+                            <div class="light ${scenario.state === 'yellow' ? 'yellow' : ''}"></div>
+                            <div class="light ${scenario.state === 'green' ? 'green' : ''}"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(scenarioDiv);
+        }
+
+        function loadOptions(options) {
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                container.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(index) {
+            // Remover seleção anterior
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Selecionar nova opção
+            document.querySelectorAll('.option')[index].classList.add('selected');
+            selectedAnswer = index;
+            
+            // Habilitar botão próxima
+            updateButtons();
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer === null) return;
+            
+            const question = gameQuestions[currentQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            // Salvar resposta
+            userAnswers.push({
+                question: currentQuestion,
+                selected: selectedAnswer,
+                correct: question.correct,
+                isCorrect: isCorrect
+            });
+            
+            // Mostrar resultado da questão
+            showQuestionResult(isCorrect, question);
+            
+            if (isCorrect) {
+                score += 10;
+                stats.correctAnswers++;
+            }
+            
+            // Próxima questão ou finalizar
+            setTimeout(() => {
+                currentQuestion++;
+                selectedAnswer = null;
+                
+                if (currentQuestion < gameQuestions.length) {
+                    loadQuestion();
+                } else {
+                    finishGame();
+                }
+            }, 2000);
+        }
+
+        function showQuestionResult(isCorrect, question) {
+            const options = document.querySelectorAll('.option');
+            
+            // Marcar resposta correta
+            options[question.correct].classList.add('correct');
+            
+            // Marcar resposta incorreta se diferente
+            if (!isCorrect) {
+                options[selectedAnswer].classList.add('incorrect');
+            }
+            
+            // Desabilitar todas as opções
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Mostrar explicação
+            const explanationDiv = document.createElement('div');
+            explanationDiv.style.cssText = `
+                background: #f8f9fa;
+                border-left: 4px solid ${isCorrect ? '#27ae60' : '#e74c3c'};
+                padding: 15px;
+                margin-top: 20px;
+                border-radius: 5px;
+                font-style: italic;
+            `;
+            explanationDiv.innerHTML = `<strong>Explicação:</strong> ${question.explanation}`;
+            document.getElementById('optionsContainer').appendChild(explanationDiv);
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedAnswer = userAnswers[currentQuestion]?.selected || null;
+                loadQuestion();
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const finishBtn = document.getElementById('finishBtn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = selectedAnswer === null;
+            nextBtn.style.display = currentQuestion === gameQuestions.length - 1 ? 'none' : 'flex';
+            finishBtn.style.display = currentQuestion === gameQuestions.length - 1 && selectedAnswer !== null ? 'flex' : 'none';
+        }
+
+        function finishGame() {
+            if (selectedAnswer !== null && currentQuestion === gameQuestions.length - 1) {
+                // Processar última resposta
+                const question = gameQuestions[currentQuestion];
+                const isCorrect = selectedAnswer === question.correct;
+                
+                userAnswers.push({
+                    question: currentQuestion,
+                    selected: selectedAnswer,
+                    correct: question.correct,
+                    isCorrect: isCorrect
+                });
+                
+                if (isCorrect) {
+                    score += 10;
+                    stats.correctAnswers++;
+                }
+            }
+            
+            // Atualizar estatísticas
+            stats.totalScore += score;
+            stats.gamesPlayed++;
+            
+            // Atualizar dados do jogador
+            currentPlayer.totalScore = stats.totalScore;
+            currentPlayer.correctAnswers = stats.correctAnswers;
+            currentPlayer.gamesPlayed = stats.gamesPlayed;
+            currentPlayer.lastPlayed = new Date().toISOString();
+            
+            // Salvar jogador atual
+            localStorage.setItem(PLAYER_KEY, JSON.stringify(currentPlayer));
+            
+            // Atualizar ranking global
+            const ranking = getRanking();
+            const playerIndex = ranking.findIndex(p => p.id === currentPlayer.id);
+            if (playerIndex >= 0) {
+                ranking[playerIndex] = currentPlayer;
+            }
+            saveRanking(ranking);
+            
+            // Atualizar interface
+            updateStats();
+            updatePlayerRank();
+            
+            // Mostrar resultado
+            showResult();
+        }
+
+        function showResult() {
+            const modal = document.getElementById('resultModal');
+            const correctCount = userAnswers.filter(a => a.isCorrect).length;
+            const percentage = Math.round((correctCount / gameQuestions.length) * 100);
+            
+            let icon, title, message;
+            
+            if (percentage >= 80) {
+                icon = '🏆';
+                title = 'Excelente!';
+                message = 'Você domina muito bem as leis de trânsito!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                title = 'Muito Bom!';
+                message = 'Você tem um bom conhecimento, continue praticando!';
+            } else if (percentage >= 40) {
+                icon = '📚';
+                title = 'Pode Melhorar';
+                message = 'Estude um pouco mais e tente novamente!';
+            } else {
+                icon = '💪';
+                title = 'Continue Tentando';
+                message = 'A prática leva à perfeição. Não desista!';
+            }
+            
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultScore').textContent = `${correctCount}/${gameQuestions.length} corretas (${percentage}%)`;
+            document.getElementById('resultMessage').innerHTML = `
+                <p>${message}</p>
+                <p style="margin-top: 15px;"><strong>Pontos ganhos:</strong> ${score}</p>
+            `;
+            
+            modal.classList.add('active');
+            updateStats();
+        }
+
+        function closeResult() {
+            document.getElementById('resultModal').classList.remove('active');
+            document.getElementById('gameArea').classList.remove('active');
+            
+            // Resetar cards
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b6c6df56f6c1b6',t:'MTc1NzI1NDA5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
